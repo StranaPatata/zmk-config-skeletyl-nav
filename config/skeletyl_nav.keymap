@@ -242,17 +242,24 @@
             bindings = <&kp LC(V)>;
             label = "PASTE";
         };
+
+        pars: pars {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LEFT_PARENTHESIS &kp RIGHT_PARENTHESIS &kp LEFT_ARROW>;
+            label = "PARS";
+        };
     };
 
     keymap {
         compatible = "zmk,keymap";
 
         default_layer {
-        	display-name = "Base";
+            display-name = "Base";
             bindings = <
-&kp B           &kp L      &kp D           &kp C           &kp V                      &kp Z                    &kp Y          &kp O            &kp U             &td_slash_quest_excl
+&kp B           &kp L      &kp D           &kp C           &none                      &kp GB_APOSTROPHE        &kp Y          &kp O            &kp U             &kp GB_QUESTION
 &kp N           &kp R      &mt LEFT_ALT T  &mt LCTRL S     &kp G                      &kp P                    &mt RCTRL H    &mt RIGHT_ALT A  &mt LEFT_SHIFT E  &kp I
-&lt 4 X         &kp Q      &kp M           &kp W           &kp J                      &kp K                    &lt 4 F        &td_comma        &td_dot           &kp GB_MINUS
+&lt 4 X         &kp Q      &kp M           &kp W           &none                      &kp GB_GRAVE             &lt 4 F        &td_comma        &td_dot           &kp GB_MINUS
                                            &kp SPACE       &thumb_hrm LEFT_SHIFT TAB  &thumb_hrm LEFT_GUI RET  &kp BACKSPACE  &none
 &kp DOWN_ARROW  &kp RIGHT  &none           &kp LEFT_ARROW  &kp UP_ARROW
             >;
@@ -261,7 +268,7 @@
         };
 
         nav {
-        	display-name = "Nav";
+            display-name = "Nav";
             bindings = <
 &kp ESC         &none       &none             &none       &none         &none                     &none           &none         &none            &none
 &none           &mkp MCLK   &mkp LCLK         &mkp RCLK   &kp C_BRI_UP  &none                     &mmv MOVE_LEFT  &mmv MOVE_UP  &mmv MOVE_DOWN   &mmv MOVE_RIGHT
@@ -274,20 +281,20 @@
         };
 
         num-sym {
-        	display-name = "Sym";
+            display-name = "Sym";
             bindings = <
-&mt QUESTION EXCL  &kp APOS      &kp GB_HASH   &td_dollar_eur  &kp PERCENT          &kp AMPS      &td_slash         &kp ASTERISK  &kp MINUS  &kp GB_AT
-&kp NUMBER_1       &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4    &kp N5               &kp NUMBER_6  &kp N7            &kp N8        &kp N9     &kp N0
-&kp GB_PIPE        &kp CARET     &td_left_par  &td_right_par   &td_angular_bracket  &kp GRAVE     &kp GB_BACKSLASH  &kp PLUS      &kp EQUAL  &kp GB_TILDE
-                                               &to 0           &trans               &trans        &trans            &trans
-&trans             &trans        &trans        &trans          &trans
+&kp GB_EXCLAMATION  &kp GB_DOUBLE_QUOTES  &kp GB_HASH   &td_dollar_eur  &kp PERCENT          &kp AMPS      &td_slash   &kp ASTERISK  &kp MINUS  &kp GB_AT
+&kp NUMBER_1        &kp NUMBER_2          &kp NUMBER_3  &kp NUMBER_4    &kp N5               &kp NUMBER_6  &kp N7      &kp N8        &kp N9     &kp N0
+&kp GB_PIPE         &kp CARET             &td_left_par  &td_right_par   &td_angular_bracket  &kp GRAVE     &kp GB_DOT  &kp PLUS      &kp EQUAL  &kp GB_TILDE
+                                                        &to 0           &trans               &trans        &trans      &trans
+&trans              &trans                &trans        &trans          &trans
             >;
 
             sensor-bindings = <&mouse_scroll SCRL_UP SCRL_DOWN>;
         };
 
         ext {
-        	display-name = "Ext";
+            display-name = "Ext";
             bindings = <
 &none           &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3  &none   &kp F7  &kp F8  &kp F9  &kp F10
 &none           &none         &bt BT_PRV      &bt BT_NXT      &out OUT_BLE  &none   &kp F4  &kp F5  &kp F6  &kp F11
@@ -300,10 +307,10 @@
         };
 
         tools {
-        	display-name = "Tools";
+            display-name = "Tools";
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &pars   &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &undo   &copy   &paste  &trans  &trans  &trans  &trans  &trans  &trans
                         &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans

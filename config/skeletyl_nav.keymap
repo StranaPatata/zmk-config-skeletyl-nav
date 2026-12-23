@@ -249,6 +249,13 @@
             bindings = <&kp LEFT_PARENTHESIS &kp RIGHT_PARENTHESIS &kp LEFT_ARROW>;
             label = "PARS";
         };
+
+        quotes_middle: quotes_middle {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp GB_DOUBLE_QUOTES &kp DOUBLE_QUOTES &kp LEFT_ARROW>;
+            label = "QUOTES_MIDDLE";
+        };
     };
 
     keymap {
@@ -309,11 +316,11 @@
         tools {
             display-name = "Tools";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &pars   &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &undo   &copy   &paste  &trans  &trans  &trans  &trans  &trans  &trans
-                        &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans
+&trans  &quotes_middle  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans          &pars   &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &undo           &copy   &paste  &trans  &trans  &trans  &trans  &trans  &trans
+                                &trans  &trans  &trans  &trans  &trans
+&trans  &trans          &trans  &trans  &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
